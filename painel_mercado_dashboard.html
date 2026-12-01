@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emplacamentos no Brasil, 2003 a 2025 | Painel de mercado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+/* FORD F-1 é licenciada. Para usá-la, adicione antes do :root:
+   @font-face{font-family:"FordF1";src:url("fonts/FordF1-Regular.woff2") format("woff2");font-weight:400}
+   @font-face{font-family:"FordF1";src:url("fonts/FordF1-Medium.woff2") format("woff2");font-weight:500}  */
+:root{--blue:#00095B;--twi:#00142E;--sky:#066FEF;--gray:#F0F0F0;--off:#0F0F0F;
+--line:rgba(240,240,240,.16);--mut:rgba(240,240,240,.68);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{background:var(--twi)}
+body{margin:0;background:var(--twi);color:var(--gray);font-family:"FordF1","Ford F-1","Barlow",sans-serif;font-weight:400;font-size:16px;line-height:1.45;text-align:left}
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(20px,3.2vw,48px)}
+header{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.logo{width:96px;height:40px;border:1px dashed var(--line);display:grid;place-items:center;font-size:12px;color:var(--mut)}
+h1{font-weight:500;font-size:clamp(28px,3.6vw,52px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:20px 36px;padding:20px 0 8px;align-items:flex-end}
+.grp{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:13px;color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+button,select{font:inherit;color:var(--gray);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .25s var(--ease),border-color .25s var(--ease)}
+button:hover,select:hover{border-color:var(--sky)}
+button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+select{border-radius:8px;background:var(--blue);min-width:130px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;margin:24px 0 8px;border-top:1px solid var(--line)}
+.kpi{padding:22px 20px 22px 0;border-bottom:1px solid var(--line)}
+.kpi+.kpi{padding-left:20px;border-left:1px solid var(--line)}
+.kpi .k{font-size:13px;color:var(--mut);min-height:2.6em}
+.kpi .v{font-size:clamp(30px,3.2vw,46px);font-weight:500;line-height:1.05;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:14px;color:var(--mut)}
+.kpi .d b{font-weight:500;color:var(--sky)}
+.panel{margin-top:28px}
+.panel h2{font-weight:500;font-size:clamp(19px,1.8vw,24px);margin:0 0 4px}
+.panel .note{color:var(--mut);font-size:14px;margin:0 0 14px}
+.main{background:var(--blue);padding:clamp(16px,2vw,28px)}
+.main .tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}
+.cv{position:relative;width:100%}
+.main .cv{height:clamp(300px,42vh,460px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);margin-top:36px}
+.grid2 .cv{height:360px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips button{padding:5px 12px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th{font-weight:400;color:var(--mut);font-size:13px;text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:left}
+tr.ford td{color:#fff;box-shadow:inset 3px 0 0 var(--sky);padding-left:10px}
+.ins{margin:36px 0 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.ins p{margin:0;font-size:17px}
+.ins small{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+footer{margin-top:28px;color:var(--mut);font-size:13px;display:grid;gap:6px}
+#load{position:fixed;inset:0;background:var(--twi);display:grid;place-items:center;z-index:9;padding:24px}
+#load .box{max-width:560px}
+#load h2{font-weight:500;font-size:28px;margin:0 0 12px}
+#load code{background:var(--blue);padding:2px 8px;border-radius:4px}
+#load input{margin-top:16px;color:var(--gray)}
+.hide{display:none!important}
+.rise{opacity:0;transform:translateY(14px);animation:rise .7s var(--ease) forwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.kpi,.kpi+.kpi{border-left:0;padding-left:0}header{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="load"><div class="box">
+<h2 id="lt">Carregando dados…</h2>
+<p id="lm">Lendo <code>dash_data_2003_2025.json</code>.</p>
+<input id="file" type="file" accept=".json,application/json" class="hide" aria-label="Carregar arquivo JSON">
+</div></div>
+
+<div class="wrap" id="app" aria-live="polite">
+<header class="rise" style="--i:0">
+<div>
+<h1>Emplacamentos no Brasil, de 2003 a 2025</h1>
+<p class="sub">Painel de mercado com volume, participação por marca e ranking de modelos. Fonte: FENABRAVE, Informativo Emplacamentos. Dados internos da Ford, confidenciais.</p>
+</div>
+<div class="logo" title="Reservado para o logotipo oficial da Ford">Logo Ford</div>
+</header>
+
+<section class="bar rise" style="--i:1" aria-label="Filtros">
+<div class="grp"><span class="lbl">Segmento</span><div class="pills" id="segs"></div></div>
+<div class="grp"><span class="lbl" id="monthLbl">Mês de referência</span><select id="month" aria-labelledby="monthLbl"></select></div>
+<div class="grp"><span class="lbl">Período do gráfico</span><div class="pills" id="ranges"></div></div>
+</section>
+
+<section class="kpis" id="kpis" aria-label="Indicadores principais"></section>
+
+<section class="panel main rise" style="--i:3">
+<div class="tools">
+<div><h2 id="mainT">Volume mensal</h2><p class="note" id="mainN"></p></div>
+<div class="pills" id="modes"></div>
+</div>
+<div class="cv"><canvas id="c1" role="img" aria-label="Série histórica de emplacamentos"></canvas></div>
+</section>
+
+<section class="grid2">
+<div class="rise" style="--i:4">
+<h2 style="font-weight:500;font-size:22px;margin:0 0 4px" id="c2T">Marcas no mês</h2>
+<p class="note" id="c2N"></p>
+<div class="cv"><canvas id="c2" role="img" aria-label="Ranking de marcas no mês"></canvas></div>
+</div>
+<div class="rise" style="--i:5">
+<h2 style="font-weight:500;font-size:22px;margin:0 0 4px">Participação ao longo do tempo</h2>
+<p class="note">Escolha as marcas para comparar com a Ford.</p>
+<div class="chips" id="chips"></div>
+<div class="cv" style="height:300px"><canvas id="c3" role="img" aria-label="Evolução da participação de mercado por marca"></canvas></div>
+</div>
+</section>
+
+<section class="grid2">
+<div class="rise" style="--i:6"><h2 style="font-weight:500;font-size:22px;margin:0 0 4px" id="tT"></h2><p class="note" id="tN"></p><div id="tbl"></div></div>
+<div class="rise" style="--i:7"><h2 style="font-weight:500;font-size:22px;margin:0 0 14px">Leitura rápida</h2><div id="ins" style="display:grid;gap:18px"></div></div>
+</section>
+
+<footer>
+<span id="gaps"></span>
+<span>Cores e rótulos seguem a paleta Ford: a diferença entre alta e queda é indicada por setas, não por cor. Participação em pontos percentuais (p.p.).</span>
+<span>Fonte FORD F-1 e logotipo oficial não estão embutidos: use o @font-face comentado no CSS e envie o arquivo do logo para preencher o espaço reservado. Google Fonts e Chart.js dependem de internet.</span>
+</footer>
+</div>
+
+<script>
+//#PURE
+const SEGS=[['ac','Autos e comerciais leves','A + B'],['auto','Automóveis','A) Autos'],['cl','Comerciais leves','B) Com. Leves'],['cam','Caminhões','C) Caminhões'],['onb','Ônibus','D) Ônibus'],['moto','Motos','E) Motos']];
+const segName=k=>SEGS.find(s=>s[0]===k)[1];
+const segRow=k=>SEGS.find(s=>s[0]===k)[2];
+const nf=new Intl.NumberFormat('pt-BR');
+const fmt=n=>n==null||isNaN(n)?'—':nf.format(Math.round(n));
+const f1=(n,d=1)=>n==null||isNaN(n)?'—':n.toFixed(d).replace('.',',');
+const pct=n=>n==null||isNaN(n)?'—':(n>0?'+':'')+f1(n)+'%';
+const arrow=n=>n==null||isNaN(n)?'':(n>=0?'▲':'▼');
+function totalSeries(D,seg){return D.S[segRow(seg)].map(x=>x&&x.a!=null?x.a:null);}
+function lastIdx(D){for(let i=D.months.length-1;i>=0;i--){if(D.S.Total[i]&&D.S.Total[i].a!=null)return i;}return D.months.length-1;}
+function mavg(arr,w){return arr.map((_,i)=>{if(i<w-1)return null;let s=0,c=0;for(let j=i-w+1;j<=i;j++){if(arr[j]!=null){s+=arr[j];c++;}}return c>=w-2?s/c:null;});}
+function rankAt(D,seg,i){const B=D.B[seg]||{};return Object.entries(B).map(([n,v])=>[n,v.q[i],v.p[i],v.aq?v.aq[i]:null]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);}
+function kpis(D,st){
+ const i=st.idx,tot=D.S.Total[i]||{},sr=D.S[segRow(st.seg)][i]||{};
+ const rk=rankAt(D,st.seg,i),fi=rk.findIndex(x=>x[0]==='FORD');
+ const f=(D.B[st.seg]||{}).FORD;
+ const share=f?f.p[i]:null,prev=f&&i>=12?f.p[i-12]:null;
+ return {tot,sr,rk,fordPos:fi>=0?fi+1:null,fordQ:fi>=0?rk[fi][1]:null,share,dShare:share!=null&&prev!=null?share-prev:null,leader:rk[0]||null,nBrands:rk.length};
+}
+function topModels(D,seg,i,n){
+ const keys=seg==='ac'?['auto','cl']:(seg==='auto'||seg==='cl'?[seg]:[]);
+ const out=[];keys.forEach(k=>{const M=D.M[k]||{};Object.entries(M).forEach(([nm,v])=>{if(v.q[i]!=null)out.push([nm,v.q[i],v.a?v.a[i]:null]);});});
+ return out.sort((a,b)=>b[1]-a[1]).slice(0,n);
+}
+function insights(D,st,K){
+ const m=D.months[st.idx],seg=segName(st.seg).toLowerCase(),o=[];
+ if(K.sr&&K.sr.a!=null)o.push(['Volume',`Em ${m}, ${seg} somaram ${fmt(K.sr.a)} emplacamentos, ${pct(K.sr.ad)} frente ao mesmo mês do ano anterior.`]);
+ if(K.sr&&K.sr.c!=null)o.push(['Acumulado do ano',`De janeiro a ${m.slice(0,3).toLowerCase()}, o segmento acumula ${fmt(K.sr.c)} unidades, ${pct(K.sr.ce)} sobre o mesmo período do ano anterior.`]);
+ if(K.share!=null)o.push(['Ford',`A Ford tem ${f1(K.share,2)}% do segmento e ocupa a ${K.fordPos}ª posição entre ${K.nBrands} marcas${K.dShare!=null?`, ${K.dShare>=0?'ganhando':'perdendo'} ${f1(Math.abs(K.dShare),2)} p.p. em um ano`:''}.`]);
+ else o.push(['Ford','A Ford não aparece no ranking deste segmento no mês escolhido.']);
+ if(K.leader)o.push(['Líder',`${K.leader[0]} lidera com ${fmt(K.leader[1])} unidades${K.leader[2]!=null?` (${f1(K.leader[2],2)}% de participação)`:''}.`]);
+ return o;
+}
+//#END
+
+let D=null,charts={},st={seg:'ac',idx:0,range:120,mode:'mensal',brands:['FORD']};
+const $=id=>document.getElementById(id);
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={sky:'#066FEF',white:'#F0F0F0',blue:'#00095B',twi:'#00142E'};
+const TINTS=['rgba(240,240,240,.95)','rgba(240,240,240,.6)','rgba(122,170,246,.95)','rgba(122,170,246,.55)','rgba(240,240,240,.35)','rgba(60,120,230,.9)'];
+const DASH=[[],[6,4],[],[2,4],[10,4],[]];
+
+function boot(data){
+ D=data;st.idx=lastIdx(D);
+ $('load').classList.add('hide');
+ buildControls();refresh();
+ const miss=D.months.filter((_,i)=>!(D.S.Total[i]&&D.S.Total[i].a!=null));
+ $('gaps').textContent=`Período: ${D.months[0]} a ${D.months[D.months.length-1]} (${D.months.length} meses). Meses sem dado: ${miss.join(', ')||'nenhum'}. Fonte: FENABRAVE, Informativo Emplacamentos.`;
+}
+function buildControls(){
+ $('segs').innerHTML='';SEGS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.k=k;b.onclick=()=>{st.seg=k;st.brands=defaultBrands();refresh();};$('segs').appendChild(b);});
+ $('ranges').innerHTML='';[['5 anos',60],['10 anos',120],['15 anos',180],['Tudo',9999]].forEach(([n,v])=>{const b=document.createElement('button');b.textContent=n;b.dataset.k=v;b.onclick=()=>{st.range=v;refresh();};$('ranges').appendChild(b);});
+ $('modes').innerHTML='';[['mensal','Mensal'],['ano','Mesmo mês, ano a ano']].forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.k=k;b.onclick=()=>{st.mode=k;refresh();};$('modes').appendChild(b);});
+ const sel=$('month');sel.innerHTML='';
+ for(let i=D.months.length-1;i>=0;i--){if(D.S.Total[i]&&D.S.Total[i].a!=null){const o=document.createElement('option');o.value=i;o.textContent=D.labels&&D.labels[i]?D.labels[i]:D.months[i];sel.appendChild(o);}}
+ sel.onchange=()=>{st.idx=+sel.value;st.brands=defaultBrands();refresh();};
+ st.brands=defaultBrands();
+}
+function defaultBrands(){const rk=rankAt(D,st.seg,st.idx).map(x=>x[0]);const s=new Set(['FORD']);rk.slice(0,4).forEach(b=>s.add(b));return [...s].filter(b=>(D.B[st.seg]||{})[b]);}
+function refresh(){
+ document.querySelectorAll('#segs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.seg));
+ document.querySelectorAll('#ranges button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===st.range));
+ document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.mode));
+ $('month').value=st.idx;
+ const K=kpis(D,st);
+ renderKpis(K);renderMain();renderBars(K);renderChips();renderShare();renderTable(K);
+ $('ins').innerHTML=insights(D,st,K).map(([t,p])=>`<div><small>${t}</small><p>${p}</p></div>`).join('');
+}
+function countUp(el,val,fmtf){
+ if(REDUCED||val==null){el.textContent=fmtf(val);return;}
+ const t0=performance.now(),dur=700;
+ const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmtf(val*e);if(p<1)requestAnimationFrame(step);else el.textContent=fmtf(val);};
+ requestAnimationFrame(step);
+}
+function renderKpis(K){
+ const m=D.months[st.idx],yr=m.slice(4),sn=segName(st.seg);
+ const cards=[
+  ['Mercado total em '+m,K.tot.a,fmt,`<b>${arrow(K.tot.ad)} ${pct(K.tot.ad)}</b> vs mesmo mês do ano anterior`],
+  ['Acumulado do mercado em 20'+yr,K.tot.c,fmt,`<b>${arrow(K.tot.ce)} ${pct(K.tot.ce)}</b> vs mesmo período do ano anterior`],
+  [sn+' em '+m,K.sr.a,fmt,`<b>${arrow(K.sr.ad)} ${pct(K.sr.ad)}</b> em um ano`],
+  ['Participação da Ford, '+sn.toLowerCase(),K.share,v=>v==null?'—':f1(v,2)+'%',K.dShare==null?'Sem comparação anual':`<b>${arrow(K.dShare)} ${f1(Math.abs(K.dShare),2)} p.p.</b> vs ano anterior`],
+  ['Posição da Ford',K.fordPos,v=>v==null?'—':Math.round(v)+'º',K.fordQ!=null?`${fmt(K.fordQ)} unidades, entre ${K.nBrands} marcas`:'Fora do ranking no mês']
+ ];
+ $('kpis').innerHTML=cards.map((c,i)=>`<div class="kpi rise" style="--i:${i+2}"><div class="k">${c[0]}</div><div class="v" data-i="${i}">—</div><div class="d">${c[3]}</div></div>`).join('');
+ cards.forEach((c,i)=>countUp(document.querySelector(`.v[data-i="${i}"]`),c[1],c[2]));
+}
+function sliceStart(){return Math.max(0,D.months.length-st.range);}
+function tickCb(n){return function(v){const l=this.getLabelForValue(v)||'';if(n<=40)return (+v%3===0)?l:'';return l.startsWith('Jan')?'20'+l.slice(4):'';};}
+function baseOpts(){return {responsive:true,maintainAspectRatio:false,animation:REDUCED?false:{duration:700,easing:'easeOutQuart'},interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:C.white,boxWidth:18,font:{family:'Barlow'}}},tooltip:{backgroundColor:C.twi,borderColor:'rgba(240,240,240,.3)',borderWidth:1,titleColor:'#fff',bodyColor:C.white,padding:10}}};}
+function put(id,cfg){if(charts[id]){charts[id].destroy();}charts[id]=new Chart($(id),cfg);}
+function renderMain(){
+ const s=sliceStart(),sr=totalSeries(D,st.seg),labels=D.months.slice(s),sn=segName(st.seg);
+ let ds;
+ if(st.mode==='mensal'){
+  const ma=mavg(sr,12);
+  ds=[{label:'Mensal',data:sr.slice(s),borderColor:'rgba(240,240,240,.55)',borderWidth:1.5,pointRadius:0,tension:.2,spanGaps:false},
+      {label:'Média móvel de 12 meses',data:ma.slice(s),borderColor:C.sky,borderWidth:3.5,pointRadius:0,tension:.25,spanGaps:true}];
+  $('mainT').textContent='Volume de '+sn.toLowerCase();$('mainN').textContent='Unidades emplacadas por mês. A linha azul suaviza a sazonalidade com a média dos últimos 12 meses.';
+ }else{
+  const m0=st.idx%12,pts=[];
+  for(let i=m0;i<sr.length;i+=12)pts.push(i);
+  const lab=pts.filter(i=>i>=s).map(i=>D.months[i]);
+  ds=[{label:D.months[st.idx].slice(0,3)+' de cada ano',data:pts.filter(i=>i>=s).map(i=>sr[i]),borderColor:C.sky,backgroundColor:'rgba(6,111,239,.85)',borderWidth:0,type:'bar'}];
+  labels.length=0;lab.forEach(l=>labels.push(l));
+  $('mainT').textContent='Mesmo mês, ano a ano: '+sn.toLowerCase();$('mainN').textContent='Compara '+D.months[st.idx].slice(0,3)+' em todos os anos do período, sem efeito de sazonalidade.';
+ }
+ const o=baseOpts();
+ o.scales={x:{ticks:{color:C.white,autoSkip:false,maxRotation:0,callback:st.mode==='mensal'?tickCb(labels.length):function(v){return this.getLabelForValue(v);}},grid:{color:'rgba(240,240,240,.08)'}},
+           y:{ticks:{color:C.white,callback:v=>fmt(v)},grid:{color:'rgba(240,240,240,.12)'},beginAtZero:true}};
+ o.plugins.tooltip.callbacks={label:c=>`${c.dataset.label}: ${fmt(c.parsed.y)}`};
+ put('c1',{type:st.mode==='mensal'?'line':'bar',data:{labels,datasets:ds},options:o});
+}
+function renderBars(K){
+ const rk=K.rk.slice(0,10),hasF=rk.some(x=>x[0]==='FORD'),f=K.rk.find(x=>x[0]==='FORD');
+ const rows=hasF||!f?rk:[...rk,f];
+ $('c2T').textContent='Marcas em '+D.months[st.idx];
+ $('c2N').textContent='Emplacamentos de '+segName(st.seg).toLowerCase()+'. Ford destacada em azul.';
+ const o=baseOpts();o.indexAxis='y';o.plugins.legend.display=false;
+ o.scales={x:{ticks:{color:C.white,callback:v=>fmt(v)},grid:{color:'rgba(240,240,240,.12)'}},y:{ticks:{color:C.white,font:{size:14}},grid:{display:false}}};
+ o.plugins.tooltip.callbacks={label:c=>{const r=rows[c.dataIndex];return `${fmt(r[1])} unidades${r[2]!=null?' · '+f1(r[2],2)+'%':''}`;}};
+ const lab={id:'vl',afterDatasetsDraw(ch){const {ctx}=ch;ctx.save();ctx.fillStyle=C.white;ctx.font='14px Barlow';ctx.textBaseline='middle';ch.getDatasetMeta(0).data.forEach((b,i)=>{ctx.fillText(fmt(rows[i][1]),b.x+6,b.y);});ctx.restore();}};
+ o.layout={padding:{right:60}};
+ put('c2',{type:'bar',data:{labels:rows.map(r=>r[0]),datasets:[{data:rows.map(r=>r[1]),backgroundColor:rows.map(r=>r[0]==='FORD'?C.sky:'rgba(240,240,240,.38)'),borderWidth:0}]},options:o,plugins:[lab]});
+}
+function renderChips(){
+ const B=D.B[st.seg]||{},rk=rankAt(D,st.seg,st.idx).map(x=>x[0]).slice(0,12);
+ const list=[...new Set(['FORD',...rk])].filter(b=>B[b]);
+ $('chips').innerHTML='';
+ list.forEach(b=>{const x=document.createElement('button');x.textContent=b;x.setAttribute('aria-pressed',st.brands.includes(b));x.onclick=()=>{st.brands=st.brands.includes(b)?st.brands.filter(y=>y!==b):[...st.brands,b];if(!st.brands.length)st.brands=['FORD'];renderChips();renderShare();};$('chips').appendChild(x);});
+}
+function renderShare(){
+ const s=sliceStart(),B=D.B[st.seg]||{},labels=D.months.slice(s);
+ const ds=st.brands.filter(b=>B[b]).map((b,i)=>{const ford=b==='FORD';return {label:b,data:B[b].p.slice(s),borderColor:ford?C.sky:TINTS[i%TINTS.length],borderWidth:ford?4:2,borderDash:ford?[]:DASH[i%DASH.length],pointRadius:0,tension:.25,spanGaps:false};});
+ const o=baseOpts();
+ o.scales={x:{ticks:{color:C.white,autoSkip:false,maxRotation:0,callback:tickCb(labels.length)},grid:{display:false}},y:{ticks:{color:C.white,callback:v=>v+'%'},grid:{color:'rgba(240,240,240,.12)'},beginAtZero:true}};
+ o.plugins.tooltip.callbacks={label:c=>`${c.dataset.label}: ${f1(c.parsed.y,2)}%`};
+ put('c3',{type:'line',data:{labels,datasets:ds},options:o});
+}
+function renderTable(K){
+ const m=D.months[st.idx];let html='';
+ const models=topModels(D,st.seg,st.idx,10);
+ if(models.length){
+  $('tT').textContent='Modelos mais emplacados em '+m;$('tN').textContent='Dez primeiros do segmento. Modelos da Ford ficam destacados.';
+  html='<table><thead><tr><th>#</th><th>Modelo</th><th>Mês</th><th>Acumulado do ano</th></tr></thead><tbody>'+models.map((r,i)=>`<tr class="${/^FORD/.test(r[0])?'ford':''}"><td>${i+1}</td><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td></tr>`).join('')+'</tbody></table>';
+ }else{
+  $('tT').textContent='Marcas de '+segName(st.seg).toLowerCase()+' em '+m;$('tN').textContent='O ranking de modelos existe só para automóveis e comerciais leves; aqui estão as marcas.';
+  html='<table><thead><tr><th>#</th><th>Marca</th><th>Mês</th><th>Part.</th><th>Acumulado do ano</th></tr></thead><tbody>'+K.rk.slice(0,10).map((r,i)=>`<tr class="${r[0]==='FORD'?'ford':''}"><td>${i+1}</td><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${r[2]!=null?f1(r[2],2)+'%':'—'}</td><td>${fmt(r[3])}</td></tr>`).join('')+'</tbody></table>';
+ }
+ $('tbl').innerHTML=html;
+}
+function failLoad(msg){$('lt').textContent='Não foi possível carregar os dados';$('lm').innerHTML=msg+' Sirva a pasta com <code>python -m http.server</code> e abra <code>localhost:8000</code>, ou selecione o arquivo JSON abaixo.';$('file').classList.remove('hide');}
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>boot(JSON.parse(t))).catch(()=>failLoad('Arquivo inválido.'));};
+fetch('dash_data_2003_2025.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(boot).catch(e=>failLoad('A leitura do JSON falhou ('+e.message+').'));
+</script>
+</body>
+</html>
